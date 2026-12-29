@@ -1,0 +1,37 @@
+{
+  "date": "2026-10-15",
+  "architecture": "Shared Node process, native ESM backends, explicit restart decisions",
+  "verifiedGatewayPid": 84156,
+  "verification": {
+    "allFivePublishedReleasesActive": true,
+    "allFiveLastGoodPointersMatch": true,
+    "healthRepresentativeAndHomeRoutes": "15 checks, all HTTP 200",
+    "startupLoadErrors": 0,
+    "typecheck": "passed",
+    "lint": "passed",
+    "warpgateTests": "15 passed, 0 failed",
+    "testCommand": "node --test src/*.test.ts"
+  },
+  "liveRecovery": {
+    "firstRestart": "Exposed Setdex stale database ownership after an open read-only event stream delayed app cleanup until forced process exit",
+    "fix": "End tracked read-only responses before awaiting server closure so app onClose hooks run",
+    "regression": "Integration opens an event stream and verifies app onClose marker before restart recovery",
+    "secondRestart": "Explicitly approved by user; all five backends recovered and release pointers verified"
+  },
+  "limitations": [
+    "Built apps share process crash and event-loop failure domains",
+    "Read-only streams reconnect across restarts",
+    "Hung native startup imports cannot be cancelled and may leave an app unavailable rather than falling back",
+    "Interrupt can lose unfinished work and requires the current activity snapshot token",
+    "Frontend bundle-size warnings remain outside this change"
+  ],
+  "consumestHandoff": {
+    "mappedLines": 435,
+    "totalLines": 491,
+    "unresolvedIdentities": 46,
+    "unresolvedLines": 56,
+    "nextIdentity": "CALIFIA CREAMER VANILLA 25.4",
+    "occurrences": 3,
+    "nextAction": "Resolve historical French Vanilla Almond versus organic variant ambiguity without forcing all dates into one product"
+  }
+}

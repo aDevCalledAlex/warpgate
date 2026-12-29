@@ -1,0 +1,484 @@
+{
+  "date": "2026-10-14",
+  "host": "macOS laptop",
+  "scope": "Five actual compiled apps; synthetic local HTTP routing; no production changes",
+  "isolation": {
+    "externalCredentials": "Removed DATABASE_URL, PLAID_*, TWILIO_* and JBP_*; supplied fake JBP session and phone",
+    "mutations": "No mutating endpoints called",
+    "data": "JBP writes redirected to repository +temp; other datasets read-only; Setdex app-owned audit logging remains enabled"
+  },
+  "method": {
+    "idleSeconds": 5,
+    "healthRequestsPerApp": 40,
+    "representativePages": "One read-only page per app, cached Sysync view rather than a scan",
+    "physicalMemory": "macOS footprint phys_footprint, summed across parent and child processes",
+    "limitations": [
+      "Single physical-footprint run per architecture; latency and GC vary with laptop activity",
+      "Five-second idle samples establish low CPU, not a long-duration idle guarantee",
+      "Factory prototype does not yet cover streams, activation transactions, or live background jobs",
+      "Workers use loopback HTTP proxy; no claim about alternative message transports"
+    ]
+  },
+  "runs": [
+    {
+      "mode": "shared",
+      "node": "v24.19.0",
+      "releases": {
+        "jbp": "20261014135604754-aca09f4e",
+        "leetcode": "20261014135616593-a5a129f8",
+        "consumables": "20261014181353860-22a83c49",
+        "setdex": "20261014135623662-04fe16ed",
+        "sysync": "20261014152740568-612a303c"
+      },
+      "startupMs": 745.5989169999999,
+      "initialRssMiB": 82.90625,
+      "memoryBefore": {
+        "rssMiB": 277.625,
+        "heapMiB": 95.48677825927734
+      },
+      "memoryAfter": {
+        "rssMiB": 117.65625,
+        "heapMiB": 95.63690948486328
+      },
+      "footprints": [
+        {
+          "pid": 54403,
+          "physicalMiB": 242.5926513671875,
+          "peakMiB": 252.3582763671875
+        }
+      ],
+      "totalPhysicalMiB": 242.5926513671875,
+      "parentPeakRssMiB": 277.625,
+      "idleCpuCorePercent": 0.04578,
+      "latencies": {
+        "jbp": {
+          "medianMs": 0.30500000000006366,
+          "p95Ms": 1.1622920000000931
+        },
+        "leetcode": {
+          "medianMs": 0.17883400000005167,
+          "p95Ms": 0.6342919999999594
+        },
+        "consumables": {
+          "medianMs": 0.17937500000005002,
+          "p95Ms": 0.3758340000000544
+        },
+        "setdex": {
+          "medianMs": 0.1483339999999771,
+          "p95Ms": 0.22695899999985159
+        },
+        "sysync": {
+          "medianMs": 0.15591700000004494,
+          "p95Ms": 0.34008399999993344
+        }
+      },
+      "pages": {
+        "jbp": {
+          "status": 200,
+          "bytes": 4568,
+          "ms": 0.6613330000000133
+        },
+        "leetcode": {
+          "status": 200,
+          "bytes": 179645,
+          "ms": 1.2771250000000691
+        },
+        "consumables": {
+          "status": 200,
+          "bytes": 282484,
+          "ms": 196.99933299999998
+        },
+        "setdex": {
+          "status": 200,
+          "bytes": 425350,
+          "ms": 145.96212500000001
+        },
+        "sysync": {
+          "status": 200,
+          "bytes": 57105,
+          "ms": 1.8247919999998885
+        }
+      }
+    },
+    {
+      "mode": "factory",
+      "node": "v24.19.0",
+      "releases": {
+        "jbp": "20261014135604754-aca09f4e",
+        "leetcode": "20261014135616593-a5a129f8",
+        "consumables": "20261014181353860-22a83c49",
+        "setdex": "20261014135623662-04fe16ed",
+        "sysync": "20261014152740568-612a303c"
+      },
+      "startupMs": 491.92737500000004,
+      "initialRssMiB": 82.890625,
+      "memoryBefore": {
+        "rssMiB": 286.96875,
+        "heapMiB": 79.23709106445312
+      },
+      "memoryAfter": {
+        "rssMiB": 280.5,
+        "heapMiB": 79.38719177246094
+      },
+      "footprints": [
+        {
+          "pid": 54475,
+          "physicalMiB": 246.04730224609375,
+          "peakMiB": 254.95355224609375
+        }
+      ],
+      "totalPhysicalMiB": 246.04730224609375,
+      "parentPeakRssMiB": 286.96875,
+      "idleCpuCorePercent": 0.08838,
+      "latencies": {
+        "jbp": {
+          "medianMs": 0.2563750000000482,
+          "p95Ms": 0.6669590000000198
+        },
+        "leetcode": {
+          "medianMs": 0.20437500000002728,
+          "p95Ms": 0.44449999999994816
+        },
+        "consumables": {
+          "medianMs": 0.1672920000000886,
+          "p95Ms": 0.26300000000003365
+        },
+        "setdex": {
+          "medianMs": 0.1801669999999831,
+          "p95Ms": 0.49795899999992344
+        },
+        "sysync": {
+          "medianMs": 0.13416700000004766,
+          "p95Ms": 0.33141699999998764
+        }
+      },
+      "pages": {
+        "jbp": {
+          "status": 200,
+          "bytes": 4568,
+          "ms": 0.6803749999999127
+        },
+        "leetcode": {
+          "status": 200,
+          "bytes": 179645,
+          "ms": 1.0757089999999607
+        },
+        "consumables": {
+          "status": 200,
+          "bytes": 282484,
+          "ms": 141.5143750000001
+        },
+        "setdex": {
+          "status": 200,
+          "bytes": 425350,
+          "ms": 125.80908299999999
+        },
+        "sysync": {
+          "status": 200,
+          "bytes": 57105,
+          "ms": 1.6797090000000026
+        }
+      }
+    },
+    {
+      "mode": "workers",
+      "node": "v24.19.0",
+      "releases": {
+        "jbp": "20261014135604754-aca09f4e",
+        "leetcode": "20261014135616593-a5a129f8",
+        "consumables": "20261014181353860-22a83c49",
+        "setdex": "20261014135623662-04fe16ed",
+        "sysync": "20261014152740568-612a303c"
+      },
+      "startupMs": 981.0043330000001,
+      "initialRssMiB": 82.890625,
+      "memoryBefore": {
+        "rssMiB": 396.78125,
+        "heapMiB": 196.4487533569336
+      },
+      "memoryAfter": {
+        "rssMiB": 381.796875,
+        "heapMiB": 196.64996337890625
+      },
+      "footprints": [
+        {
+          "pid": 54620,
+          "physicalMiB": 402.2158203125,
+          "peakMiB": 402.2158203125
+        }
+      ],
+      "totalPhysicalMiB": 402.2158203125,
+      "parentPeakRssMiB": 396.78125,
+      "idleCpuCorePercent": 0.06734,
+      "latencies": {
+        "jbp": {
+          "medianMs": 0.7565839999999753,
+          "p95Ms": 1.6023330000000442
+        },
+        "leetcode": {
+          "medianMs": 0.7334169999999176,
+          "p95Ms": 2.841000000000122
+        },
+        "consumables": {
+          "medianMs": 0.5457920000001195,
+          "p95Ms": 1.1692909999999301
+        },
+        "setdex": {
+          "medianMs": 0.569791000000123,
+          "p95Ms": 1.9103339999999207
+        },
+        "sysync": {
+          "medianMs": 0.561292000000094,
+          "p95Ms": 3.1287079999999605
+        }
+      },
+      "pages": {
+        "jbp": {
+          "status": 200,
+          "bytes": 4568,
+          "ms": 1.0774590000000899
+        },
+        "leetcode": {
+          "status": 200,
+          "bytes": 179645,
+          "ms": 1.8348340000000007
+        },
+        "consumables": {
+          "status": 200,
+          "bytes": 282484,
+          "ms": 225.090459
+        },
+        "setdex": {
+          "status": 200,
+          "bytes": 425350,
+          "ms": 159.59466599999996
+        },
+        "sysync": {
+          "status": 200,
+          "bytes": 57105,
+          "ms": 4.7436250000000655
+        }
+      }
+    },
+    {
+      "mode": "processes",
+      "node": "v24.19.0",
+      "releases": {
+        "jbp": "20261014135604754-aca09f4e",
+        "leetcode": "20261014135616593-a5a129f8",
+        "consumables": "20261014181353860-22a83c49",
+        "setdex": "20261014135623662-04fe16ed",
+        "sysync": "20261014152740568-612a303c"
+      },
+      "startupMs": 1526.334584,
+      "initialRssMiB": 82.953125,
+      "memoryBefore": {
+        "rssMiB": 655.796875,
+        "heapMiB": 142.92172241210938
+      },
+      "memoryAfter": {
+        "rssMiB": 605.765625,
+        "heapMiB": 142.76893615722656
+      },
+      "footprints": [
+        {
+          "pid": 54744,
+          "physicalMiB": 47.3896484375,
+          "peakMiB": 53.3271484375
+        },
+        {
+          "pid": 54745,
+          "physicalMiB": 67.44842529296875,
+          "peakMiB": 68.46405029296875
+        },
+        {
+          "pid": 54747,
+          "physicalMiB": 107.34967041015625,
+          "peakMiB": 107.9588623046875
+        },
+        {
+          "pid": 54748,
+          "physicalMiB": 114.435546875,
+          "peakMiB": 116.2012939453125
+        },
+        {
+          "pid": 54756,
+          "physicalMiB": 95.9808349609375,
+          "peakMiB": 97.7152099609375
+        },
+        {
+          "pid": 54757,
+          "physicalMiB": 39.56317138671875,
+          "peakMiB": 40.71942138671875
+        }
+      ],
+      "totalPhysicalMiB": 472.16729736328125,
+      "parentPeakRssMiB": 86.734375,
+      "idleCpuCorePercent": 0.10002,
+      "latencies": {
+        "jbp": {
+          "medianMs": 1.3188749999999345,
+          "p95Ms": 3.4285829999998896
+        },
+        "leetcode": {
+          "medianMs": 1.649167000000034,
+          "p95Ms": 5.653292000000192
+        },
+        "consumables": {
+          "medianMs": 3.9945000000000164,
+          "p95Ms": 19.71245799999997
+        },
+        "setdex": {
+          "medianMs": 2.38799999999992,
+          "p95Ms": 4.776582999999846
+        },
+        "sysync": {
+          "medianMs": 1.3397919999997612,
+          "p95Ms": 2.9066249999996217
+        }
+      },
+      "pages": {
+        "jbp": {
+          "status": 200,
+          "bytes": 4568,
+          "ms": 2.961500000000342
+        },
+        "leetcode": {
+          "status": 200,
+          "bytes": 179645,
+          "ms": 7.532457999999679
+        },
+        "consumables": {
+          "status": 200,
+          "bytes": 282484,
+          "ms": 349.39529200000015
+        },
+        "setdex": {
+          "status": 200,
+          "bytes": 425350,
+          "ms": 179.27729200000022
+        },
+        "sysync": {
+          "status": 200,
+          "bytes": 57105,
+          "ms": 2.7861250000000837
+        }
+      }
+    }
+  ],
+  "factoryCycles": {
+    "mode": "actual-all-app-factories",
+    "samples": [
+      {
+        "generation": 0,
+        "heapMiB": 26.522506713867188,
+        "rssMiB": 178.640625,
+        "liveApps": {
+          "jbp": 0,
+          "leetcode": 0,
+          "consumables": 0,
+          "setdex": 0,
+          "sysync": 0
+        },
+        "resources": [
+          "PipeWrap"
+        ]
+      },
+      {
+        "generation": 5,
+        "heapMiB": 29.65478515625,
+        "rssMiB": 244.515625,
+        "liveApps": {
+          "jbp": 0,
+          "leetcode": 0,
+          "consumables": 0,
+          "setdex": 0,
+          "sysync": 0
+        },
+        "resources": [
+          "PipeWrap"
+        ]
+      },
+      {
+        "generation": 10,
+        "heapMiB": 30.009567260742188,
+        "rssMiB": 236.4375,
+        "liveApps": {
+          "jbp": 0,
+          "leetcode": 0,
+          "consumables": 0,
+          "setdex": 0,
+          "sysync": 0
+        },
+        "resources": [
+          "PipeWrap"
+        ]
+      },
+      {
+        "generation": 15,
+        "heapMiB": 30.142959594726562,
+        "rssMiB": 228.734375,
+        "liveApps": {
+          "jbp": 0,
+          "leetcode": 0,
+          "consumables": 0,
+          "setdex": 0,
+          "sysync": 0
+        },
+        "resources": [
+          "PipeWrap"
+        ]
+      },
+      {
+        "generation": 20,
+        "heapMiB": 30.191207885742188,
+        "rssMiB": 227.25,
+        "liveApps": {
+          "jbp": 0,
+          "leetcode": 0,
+          "consumables": 0,
+          "setdex": 0,
+          "sysync": 0
+        },
+        "resources": [
+          "PipeWrap"
+        ]
+      },
+      {
+        "generation": 25,
+        "heapMiB": 30.227256774902344,
+        "rssMiB": 227.53125,
+        "liveApps": {
+          "jbp": 0,
+          "leetcode": 0,
+          "consumables": 0,
+          "setdex": 0,
+          "sysync": 0
+        },
+        "resources": [
+          "PipeWrap"
+        ]
+      },
+      {
+        "generation": 30,
+        "heapMiB": 30.26575469970703,
+        "rssMiB": 227.71875,
+        "liveApps": {
+          "jbp": 0,
+          "leetcode": 0,
+          "consumables": 0,
+          "setdex": 0,
+          "sysync": 0
+        },
+        "resources": [
+          "PipeWrap"
+        ]
+      }
+    ]
+  },
+  "decision": {
+    "candidate": "shared-process reclaimable build-time factories",
+    "reason": "Physical footprint matches shared process within a few MiB; closed instances reclaimed across all five apps. Workers and separate processes add substantial footprint.",
+    "implementationStatus": "Compiler, checksum-validated evaluator and focused unit tests added; activation integration not implemented yet"
+  }
+}

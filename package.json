@@ -1,0 +1,23 @@
+{
+	"name": "warpgate",
+	"private": true,
+	"type": "module",
+	"exports": {
+		"./gateway-work": "./src/gateway-work.mjs"
+	},
+	"dependencies": {
+		"@fastify/static": "catalog:",
+		"fastify": "catalog:",
+		"http-proxy": "catalog:",
+		"tslib": "catalog:"
+	},
+	"devDependencies": {
+		"@eslint/js": "catalog:",
+		"@types/http-proxy": "catalog:",
+		"@types/node": "catalog:",
+		"eslint": "catalog:",
+		"globals": "catalog:",
+		"typescript": "catalog:",
+		"typescript-eslint": "catalog:"
+	}
+}

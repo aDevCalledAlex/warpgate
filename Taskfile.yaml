@@ -1,0 +1,37 @@
+version: '3'
+
+includes:
+  vite:
+    taskfile: ../../scripts/Taskfile.vite.yaml
+    flatten: true
+
+tasks:
+  default:
+    cmds:
+      - task --list
+    silent: true
+
+  dev:
+    desc: Run Warpgate from TypeScript
+    deps: [ensure-deps]
+    cmds:
+      - node src/server.ts
+
+  doctor:
+    desc: Show gateway instance, app failures, leases and recent diagnostic events
+    cmds:
+      - node src/cli.ts doctor
+
+  check:
+    desc: Type-check and lint Warpgate
+    deps: [ensure-deps]
+    cmds:
+      - pnpm exec tsc --noEmit
+      - pnpm exec eslint src
+      - node --test src/*.test.ts
+
+  lint:
+    desc: Lint Warpgate
+    deps: [ensure-deps]
+    cmds:
+      - pnpm exec eslint src
